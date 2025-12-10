@@ -1,0 +1,5 @@
+{
+  "name": "Celebrity Finder DB New",
+  "description": "Upload a photo of your face to discover the top 5 celebrities you most resemble. The app uses AI to analyze facial features and provides a likeness percentage for each match.",
+  "requestFramePermissions": []
+}
