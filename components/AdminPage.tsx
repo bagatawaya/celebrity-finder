@@ -128,29 +128,29 @@ const AdminPage: React.FC = () => {
         {(items as FirestoreResult[]).map((item) => (
           <div
             key={item.id}
-            className="bg-gray-800 p-4 rounded-lg flex items-center justify-between gap-6 hover:bg-gray-700/50 transition-colors duration-200"
+            className="soft-card p-4 rounded-xl flex items-center justify-between gap-6 hover:bg-white/5 transition-colors duration-200 border border-white/10"
           >
             <div className="flex items-center gap-4 flex-grow min-w-0">
               <img
                 src={item.image}
-                className="w-24 h-24 object-cover rounded-md flex-shrink-0 border-2 border-gray-700"
+                className="w-24 h-24 object-cover rounded-lg flex-shrink-0 border border-white/10"
                 alt="User upload"
               />
 
               <div className="flex-grow min-w-0">
-                <div className="text-xs text-gray-500 mb-2 font-mono">
+                <div className="text-xs text-gray-400 mb-2 font-mono">
                   {item.createdAt?.toLocaleString() ?? 'No date'}
                 </div>
 
                 <div className="space-y-1">
                   {item.matches.slice(0, 3).map((match) => (
-                    <p key={match.name} className="text-sm text-gray-300 truncate">
+                    <p key={match.name} className="text-sm text-gray-200 truncate">
                       <span className="font-semibold text-white">{match.name}</span>{' '}
                       - {match.likeness_percentage}%
                     </p>
                   ))}
                   {item.matches.length > 3 && (
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-gray-400">
                       ...and {item.matches.length - 3} more.
                     </p>
                   )}
@@ -163,7 +163,7 @@ const AdminPage: React.FC = () => {
                 href={`/#/r/${item.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 bg-purple-600 text-white font-semibold rounded-lg shadow-md hover:bg-purple-700"
+                className="px-4 py-2 btn-secondary font-semibold"
               >
                 View Report
               </a>
@@ -172,10 +172,10 @@ const AdminPage: React.FC = () => {
               <button
                 onClick={() => unlockSingle(item.id)}
                 disabled={item.isVerified || unlocking[item.id]}
-                className={`px-3 py-1 text-sm rounded-md font-semibold ${
+                className={`px-3 py-2 text-sm rounded-md font-semibold border ${
                   item.isVerified
-                    ? 'bg-green-700 text-white'
-                    : 'bg-blue-700 text-white hover:bg-blue-800'
+                    ? 'bg-emerald-800 text-white border-emerald-500/60'
+                    : 'bg-indigo-700 text-white hover:bg-indigo-800 border-indigo-500/50'
                 } disabled:opacity-50`}
               >
                 {item.isVerified
@@ -199,7 +199,7 @@ const AdminPage: React.FC = () => {
           href={src}
           target="_blank"
           rel="noopener noreferrer"
-          className="block bg-gray-800 p-3 rounded-lg text-purple-400 hover:text-purple-300 break-all"
+          className="block soft-card p-3 rounded-lg text-purple-200 hover:text-white break-all border border-white/10"
         >
           {src}
         </a>
@@ -212,42 +212,45 @@ const AdminPage: React.FC = () => {
   // ------------------
   if (!isLoggedIn) {
     return (
-      <div className="min-h-screen bg-gray-900 text-gray-200 flex flex-col items-center justify-center p-4">
-        <div className="w-full max-w-sm mx-auto bg-gray-800 p-8 rounded-lg shadow-lg">
-          <h1 className="text-2xl font-bold text-center mb-6 text-white">Admin Login</h1>
+      <div className="app-shell min-h-screen text-gray-100">
+        <div className="aurora" />
+        <div className="page-container flex flex-col items-center justify-center p-6">
+          <div className="glass-card w-full max-w-sm p-8">
+            <h1 className="text-2xl font-bold text-center mb-6 text-white">Admin Login</h1>
 
-          <form onSubmit={handleLogin}>
-            <div className="mb-4">
-              <label className="block text-gray-400 mb-2">Username</label>
-              <input
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                className="w-full px-3 py-2 bg-gray-700 text-white border border-gray-600 rounded-lg"
-                required
-              />
-            </div>
+            <form onSubmit={handleLogin} className="space-y-4">
+              <div>
+                <label className="block text-gray-300 mb-2">Username</label>
+                <input
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  className="w-full px-3 py-2 bg-white/5 text-white border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  required
+                />
+              </div>
 
-            <div className="mb-6">
-              <label className="block text-gray-400 mb-2">Password</label>
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-3 py-2 bg-gray-700 text-white border border-gray-600 rounded-lg"
-                required
-              />
-            </div>
+              <div className="mb-2">
+                <label className="block text-gray-300 mb-2">Password</label>
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full px-3 py-2 bg-white/5 text-white border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                  required
+                />
+              </div>
 
-            {error && <p className="text-red-400 text-sm text-center mb-4">{error}</p>}
+              {error && <p className="text-red-400 text-sm text-center">{error}</p>}
 
-            <button
-              type="submit"
-              className="w-full bg-purple-600 text-white font-semibold py-2 rounded-lg hover:bg-purple-700"
-            >
-              Login
-            </button>
-          </form>
+              <button
+                type="submit"
+                className="btn-primary w-full py-3 font-semibold"
+              >
+                Login
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     );
@@ -257,75 +260,76 @@ const AdminPage: React.FC = () => {
   // MAIN ADMIN PAGE
   // ------------------
   return (
-    <div className="min-h-screen bg-gray-900 text-gray-200 p-4 sm:p-6 lg:p-8">
-      <header className="flex flex-col sm:flex-row justify-between sm:items-center mb-8 border-b border-gray-700 pb-4 gap-4">
-        <h1 className="text-3xl font-bold text-white">
-          Admin Panel <span className="text-gray-400">({items.length})</span>
-        </h1>
+    <div className="app-shell min-h-screen text-gray-100">
+      <div className="aurora" />
+      <div className="page-container p-4 sm:p-6 lg:p-10 space-y-8">
+        <header className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 border-b border-white/10 pb-4">
+          <h1 className="text-3xl font-bold text-white">
+            Admin Panel <span className="text-gray-400">({items.length})</span>
+          </h1>
 
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2 bg-gray-800 p-1 rounded-lg">
-            <button
-              onClick={() => setViewMode('firestore')}
-              className={`px-3 py-1 text-sm font-medium rounded-md ${
-                viewMode === 'firestore'
-                  ? 'bg-purple-600 text-white'
-                  : 'text-gray-400 hover:bg-gray-700'
-              }`}
+          <div className="flex items-center flex-wrap gap-3">
+            <div className="flex items-center gap-2 bg-white/5 p-1 rounded-lg border border-white/10">
+              <button
+                onClick={() => setViewMode('firestore')}
+                className={`px-3 py-1 text-sm font-medium rounded-md ${
+                  viewMode === 'firestore'
+                    ? 'bg-purple-600 text-white'
+                    : 'text-gray-300 hover:bg-white/10'
+                }`}
+              >
+                Firestore
+              </button>
+              <button
+                onClick={() => setViewMode('local')}
+                className={`px-3 py-1 text-sm font-medium rounded-md ${
+                  viewMode === 'local'
+                    ? 'bg-purple-600 text-white'
+                    : 'text-gray-300 hover:bg-white/10'
+                }`}
+              >
+                Local
+              </button>
+            </div>
+
+            <a
+              href="#/"
+              onClick={navigateHome}
+              className="btn-secondary px-3 py-2 text-sm"
             >
-              Firestore
-            </button>
+              Back to App
+            </a>
+
             <button
-              onClick={() => setViewMode('local')}
-              className={`px-3 py-1 text-sm font-medium rounded-md ${
-                viewMode === 'local'
-                  ? 'bg-purple-600 text-white'
-                  : 'text-gray-400 hover:bg-gray-700'
-              }`}
+              onClick={handleClearLocal}
+              className="px-4 py-2 bg-red-900/70 text-white font-semibold rounded-lg shadow-lg hover:bg-red-900 disabled:opacity-40"
+              disabled={viewMode !== 'local'}
             >
-              Local
+              Clear Local
             </button>
           </div>
+        </header>
 
-          <a
-            href="#/"
-            onClick={navigateHome}
-            className="text-purple-400 hover:text-purple-300 font-medium"
-          >
-            Back to App
-          </a>
+        {error && (
+          <div className="mb-4">
+            <ErrorMessage message={error} />
+          </div>
+        )}
 
-          <button
-            onClick={handleClearLocal}
-            className="px-4 py-2 bg-red-800 text-white font-semibold rounded-lg shadow-lg hover:bg-red-900 disabled:opacity-30"
-            disabled={viewMode !== 'local'}
-          >
-            Clear Local
-          </button>
-        </div>
-      </header>
-
-      {error && (
-        <div className="mb-4">
-          <ErrorMessage message={error} />
-        </div>
-      )}
-
-      {isLoading ? (
-        <div className="text-center py-16 text-gray-500">Loading results...</div>
-      ) : items.length > 0 ? (
-        viewMode === 'firestore'
-          ? renderFirestoreResults()
-          : renderLocalResults()
-      ) : (
-        <div className="text-center py-16 text-gray-500 text-lg">
-          No results found for '{viewMode}'.
-        </div>
-      )}
+        {isLoading ? (
+          <div className="text-center py-16 text-gray-400">Loading results...</div>
+        ) : items.length > 0 ? (
+          viewMode === 'firestore'
+            ? renderFirestoreResults()
+            : renderLocalResults()
+        ) : (
+          <div className="text-center py-16 text-gray-400 text-lg">
+            No results found for '{viewMode}'.
+          </div>
+        )}
+      </div>
     </div>
   );
 };
 
 export default AdminPage;
-
-

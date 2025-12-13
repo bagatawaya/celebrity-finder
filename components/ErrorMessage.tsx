@@ -13,7 +13,7 @@ const ErrorIcon = () => (
 
 const ErrorMessage: React.FC<ErrorMessageProps> = ({ message }) => {
   return (
-    <div className="bg-red-900/50 border border-red-500 text-red-300 px-4 py-3 rounded-lg relative flex items-center" role="alert">
+    <div className="bg-red-900/30 border border-red-500/60 text-red-200 px-4 py-3 rounded-lg relative flex items-center shadow-lg shadow-red-500/10" role="alert">
       <ErrorIcon />
       <span className="block sm:inline">{message}</span>
     </div>

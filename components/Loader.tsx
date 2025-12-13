@@ -20,12 +20,20 @@ const Loader: React.FC = () => {
     }, []);
 
   return (
-    <div className="flex flex-col items-center justify-center p-8 text-center space-y-4">
-      <StarsIcon className="w-16 h-16 text-purple-400 animate-spin" style={{ animationDuration: '2s' }} />
-      <p className="text-lg font-semibold text-gray-300 transition-opacity duration-500">
-        {messages[messageIndex]}
-      </p>
-      <p className="text-sm text-gray-500">This may take a moment.</p>
+    <div className="glass-card max-w-xl w-full p-8 text-center space-y-5">
+      <div className="flex items-center justify-center">
+        <div className="loader-ring" />
+      </div>
+      <div className="space-y-2">
+        <p className="text-lg font-semibold text-gray-100 transition-opacity duration-500">
+          {messages[messageIndex]}
+        </p>
+        <p className="text-sm text-gray-400">This may take a moment while we compute likeness scores.</p>
+      </div>
+      <div className="flex items-center justify-center gap-2 text-xs text-gray-400">
+        <span className="pill-dot" />
+        <span>Mapping facial landmarks and comparing embeddings</span>
+      </div>
     </div>
   );
 };

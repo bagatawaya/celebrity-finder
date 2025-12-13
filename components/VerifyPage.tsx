@@ -71,19 +71,29 @@ const VerifyPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-900 text-gray-200 flex flex-col items-center justify-center p-4">
-      <div className="w-full max-w-md mx-auto text-center">
-        {status === 'verifying' && <Loader />}
-        {status === 'success' && (
-          <div className="bg-green-900/50 border border-green-500 text-green-300 p-4 rounded-lg">
-            <p>{message}</p>
+    <div className="app-shell min-h-screen text-gray-100">
+      <div className="aurora" />
+      <div className="page-container flex items-center justify-center px-4 py-12">
+        <div className="glass-card w-full max-w-lg p-8 text-center space-y-6">
+          <div className="space-y-2">
+            <p className="text-xs uppercase tracking-[0.2em] text-gray-400">Email verification</p>
+            <h1 className="text-3xl font-bold text-white">Verify your inbox</h1>
           </div>
-        )}
-        {status === 'error' && <ErrorMessage message={message} />}
+
+          {status === 'verifying' && <Loader />}
+
+          {status === 'success' && (
+            <div className="soft-card p-4 border border-emerald-500/40 text-emerald-200 rounded-xl">
+              <p className="font-semibold">{message}</p>
+              <p className="text-sm text-emerald-100/80 mt-1">Taking you to your unlocked results…</p>
+            </div>
+          )}
+
+          {status === 'error' && <ErrorMessage message={message} />}
+        </div>
       </div>
     </div>
   );
 };
 
 export default VerifyPage;
-

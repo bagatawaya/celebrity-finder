@@ -26,52 +26,67 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({ onImageUpload, onRemoveIm
   };
 
   return (
-    <div className="flex flex-col items-center">
-      <div className="w-full max-w-sm">
+    <div className="flex flex-col items-center w-full">
+      <div className="w-full">
         {imageUrl ? (
-            <div className="mb-4">
-                <div className="relative group aspect-square">
-                    <img src={imageUrl} alt="Upload preview" className="w-full h-full object-cover rounded-lg" />
-                </div>
-                <div className="mt-4 flex justify-center gap-4">
-                    <button onClick={handleClick} className="px-4 py-2 bg-gray-600 text-white font-semibold rounded-lg hover:bg-gray-700 transition">
-                        Change Photo
-                    </button>
-                    <button onClick={onRemoveImage} className="px-4 py-2 bg-red-800 text-white font-semibold rounded-lg hover:bg-red-900 transition">
-                        Remove
-                    </button>
-                </div>
+          <div className="space-y-4">
+            <div className="relative overflow-hidden rounded-2xl soft-card border border-white/5">
+              <img
+                src={imageUrl}
+                alt="Upload preview"
+                className="w-full h-[260px] sm:h-[320px] object-cover rounded-2xl"
+              />
+              <div className="floating-badge text-xs">Ready to analyze</div>
             </div>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button
+                onClick={handleClick}
+                className="btn-secondary w-full sm:w-auto px-4 py-3"
+              >
+                Replace photo
+              </button>
+              <button
+                onClick={onRemoveImage}
+                className="w-full sm:w-auto px-4 py-3 bg-red-900/60 border border-red-500/40 text-red-50 rounded-xl font-semibold hover:bg-red-800/70 transition"
+              >
+                Remove
+              </button>
+            </div>
+          </div>
         ) : (
           <div
             onClick={handleClick}
-            className="w-full aspect-square border-2 border-dashed border-gray-500 rounded-lg flex items-center justify-center cursor-pointer hover:border-purple-400 hover:bg-gray-800 transition-all duration-300 bg-gray-900/50 mb-4"
+            className="upload-drop w-full min-h-[220px] sm:min-h-[260px] rounded-2xl flex flex-col items-center justify-center cursor-pointer transition-all duration-300 p-5 sm:p-6 pb-14 relative overflow-hidden"
           >
-            <div className="text-center text-gray-400">
-              <UploadIcon className="w-10 h-10 mx-auto" />
-              <p className="mt-2 text-lg">Click to upload 1 photo</p>
-              <p className="text-sm">Or drag and drop</p>
+            <div className="text-center text-gray-200 space-y-3 max-w-sm">
+              <div className="mx-auto w-10 h-10 rounded-2xl bg-gradient-to-br from-purple-500/60 to-cyan-400/50 flex items-center justify-center shadow-lg shadow-purple-500/25">
+                <UploadIcon className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-xl font-semibold">Drag & drop your photo</p>
+                <p className="text-sm text-gray-400">Or tap to browse — best results with one clear, front-facing image.</p>
+              </div>
+              <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-[0.15em] text-gray-400">
+                <span className="w-6 h-px bg-gradient-to-r from-transparent via-purple-400 to-transparent" />
+                Upload 1 image
+                <span className="w-6 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent" />
+              </div>
+            </div>
+            <div className="absolute inset-x-5 bottom-5 text-[12px] text-gray-400/80 space-y-1 text-center">
+              <p>Best results with a clear, front-facing photo</p>
+              <p>No filters. No sunglasses.</p>
             </div>
           </div>
         )}
       </div>
 
-       <input
+      <input
         type="file"
         ref={fileInputRef}
         onChange={handleFileChange}
         className="hidden"
         accept="image/*"
       />
-      
-      <div className="text-xs text-gray-500 mt-4 text-center space-y-1 max-w-sm">
-        <p>
-          <strong>Photo Tips:</strong> Use a clear, front-facing photo for the best match!
-        </p>
-        <p>
-          We do not store your images.
-        </p>
-      </div>
     </div>
   );
 };

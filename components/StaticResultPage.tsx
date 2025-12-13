@@ -63,20 +63,17 @@ const StaticResultPage: React.FC = () => {
                     return;
                 }
 
-                // 🔥 PUBLIC USERS MUST BE VERIFIED IN FIRESTORE
-                if (!firestoreVerified) {
-                    setError("This result is locked. Please verify via email.");
-                    return;
+                if (firestoreVerified) {
+                    logAnalyticsEvent("result_page_viewed", { resultId: id });
+                } else {
+                    logAnalyticsEvent("result_page_viewed_locked", { resultId: id });
                 }
-
-                // Verified — show results
-                logAnalyticsEvent("result_page_viewed", { resultId: id });
 
                 setResultData({
                     image: data.image,
                     matches: data.matches,
                     timestamp: (data.createdAt as Timestamp)?.toMillis() || Date.now(),
-                    isVerified: true
+                    isVerified: firestoreVerified
                 });
 
             } catch (err) {
@@ -93,54 +90,56 @@ const StaticResultPage: React.FC = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gray-900 text-gray-200 flex flex-col items-center p-4 sm:p-6 lg:p-8 font-sans">
-            <div className="w-full max-w-2xl mx-auto">
-                <header className="text-center mb-8">
-                    <div className="flex items-center justify-center gap-4 mb-2">
-                        <StarsIcon className="w-10 h-10 text-purple-400" />
-                        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-500">
-                            Celebrity Twin Finder
-                        </h1>
-                    </div>
-                    <a 
-                        href="#/" 
-                        onClick={(e) => { e.preventDefault(); navigateToHome(); }}
-                        className="mt-4 inline-block text-lg text-purple-400 hover:text-purple-300 underline font-semibold transition-colors animate-pulse"
-                    >
-                        Try it NOW - Find your celebrity twin
-                    </a>
-                </header>
+        <div className="app-shell min-h-screen text-gray-100">
+            <div className="aurora" />
+            <div className="page-container px-4 sm:px-6 lg:px-10 py-10">
+                <div className="w-full max-w-5xl mx-auto space-y-8">
+                    <header className="text-center space-y-3">
+                        <div className="flex items-center justify-center gap-3">
+                            <StarsIcon className="w-10 h-10 text-purple-300" />
+                            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-purple-400 to-cyan-300">
+                                Celebrity Twin Finder
+                            </h1>
+                        </div>
+                        <a 
+                            href="#/" 
+                            onClick={(e) => { e.preventDefault(); navigateToHome(); }}
+                            className="inline-flex items-center justify-center gap-2 px-4 py-2 btn-secondary"
+                        >
+                            <CameraIcon className="w-5 h-5" />
+                            Try it now – find your celebrity twin
+                        </a>
+                    </header>
 
-                <main className="relative bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-2xl shadow-purple-500/10 p-6 sm:p-8 transition-all duration-300">
-                    {error && <ErrorMessage message={error} />}
-                    {!resultData && !error && <Loader />}
+                    <main className="relative glass-card p-6 sm:p-8 lg:p-10">
+                        {error && <ErrorMessage message={error} />}
+                        {!resultData && !error && <Loader />}
 
-                    {resultData && resultId && (
-                        <ResultsDisplay 
-                            results={resultData.matches}
-                            userImage={resultData.image}
-                            resultId={resultId}
-                            isLocked={false}
-                        />
-                    )}
-                </main>
+                        {resultData && resultId && (
+                            <ResultsDisplay 
+                                results={resultData.matches}
+                                userImage={resultData.image}
+                                resultId={resultId}
+                                isLocked={!resultData.isVerified}
+                            />
+                        )}
+                    </main>
 
-                <footer className="text-center mt-8 text-gray-500 text-sm">
-                    <div className="text-xs text-gray-400 mb-4">
-                        <a href="/how-it-works" className="mr-4 underline">How it Works</a>
-                        <a href="/faq" className="mr-4 underline">FAQ</a>
-                        <a href="/best-celebrity-look-alike-tools" className="mr-4 underline">Top Tools</a>
-                        <a href="/privacy" className="mr-4 underline">Privacy Policy</a>
-                        <a href="/terms" className="mr-4 underline">Terms</a>
-                    </div>
-                    <p>Results are for entertainment purposes only.</p>
-                </footer>
+                    <footer className="text-center text-sm text-gray-400 space-y-3">
+                        <div className="flex flex-wrap items-center justify-center gap-3">
+                            <a href="/how-it-works" className="underline underline-offset-4 hover:text-white">How it Works</a>
+                            <a href="/faq" className="underline underline-offset-4 hover:text-white">FAQ</a>
+                            <a href="/best-celebrity-look-alike-tools" className="underline underline-offset-4 hover:text-white">Top Tools</a>
+                            <a href="/privacy" className="underline underline-offset-4 hover:text-white">Privacy Policy</a>
+                            <a href="/terms" className="underline underline-offset-4 hover:text-white">Terms</a>
+                        </div>
+                        <p className="text-xs text-gray-500">Results are for entertainment purposes only.</p>
+                    </footer>
+                </div>
             </div>
         </div>
     );
 };
 
 export default StaticResultPage;
-
-
 

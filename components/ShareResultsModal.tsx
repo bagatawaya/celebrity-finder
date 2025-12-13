@@ -49,25 +49,25 @@ const ShareResultsModal: React.FC<ShareResultsModalProps> = ({ isOpen, onClose, 
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-70 flex items-start justify-center z-50 p-4 pt-20" onClick={onClose}>
-      <div className="bg-gray-800 border border-gray-700 rounded-lg p-6 max-w-md w-full shadow-xl text-gray-300" onClick={e => e.stopPropagation()}>
+    <div className="fixed inset-0 bg-black/70 flex items-start justify-center z-50 p-4 pt-20" onClick={onClose}>
+      <div className="glass-card border border-white/10 rounded-2xl p-6 max-w-md w-full text-gray-200" onClick={e => e.stopPropagation()}>
         <h2 className="text-xl font-semibold mb-4 text-white">Share Your Results</h2>
         
-        <div className="bg-gray-900/50 p-4 rounded-lg mb-4 whitespace-pre-wrap text-sm text-gray-400 max-h-48 overflow-y-auto border border-gray-700">
+        <div className="bg-white/5 p-4 rounded-lg mb-4 whitespace-pre-wrap text-sm text-gray-300 max-h-48 overflow-y-auto border border-white/10">
           {fullSummary}
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3">
             <button
               onClick={handleCopy}
-              className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-purple-600 text-white font-semibold rounded-lg hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-gray-800 transition-colors"
+              className="flex-1 flex items-center justify-center gap-2 px-4 py-3 btn-primary"
             >
                 <CopyIcon className="w-5 h-5" />
                 Copy Summary
             </button>
             <button
               onClick={onClose}
-              className="px-4 py-2 bg-gray-600 text-white font-semibold rounded-lg hover:bg-gray-700 transition-colors"
+              className="px-4 py-3 btn-secondary"
             >
               Close
             </button>

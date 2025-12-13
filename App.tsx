@@ -1,3 +1,9 @@
+/**
+ * UI styling approach:
+ * - Tailwind utilities via CDN (see index.html) power most layout + spacing.
+ * - No CSS modules; shared tokens/utilities live in styles/theme.css for cards/buttons/gradients.
+ * - Components lean on utility classNames with light inline keyframes when needed.
+ */
 import React, { useState, useCallback, useEffect } from 'react';
 import { findCelebrityLookalikes } from './services/geminiService';
 import ImageUploader from './components/ImageUploader';
@@ -156,94 +162,128 @@ const App: React.FC = () => {
   if (route === '/admin') return <AdminPage />;
 
   return (
-    <div className="min-h-screen bg-gray-900 text-gray-200 flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 font-sans">
-      <div className="w-full max-w-2xl mx-auto">
-        <header className="text-center mb-8">
-          <div className="flex items-center justify-center gap-4 mb-2">
-            <StarsIcon className="w-10 h-10 text-purple-400" />
-            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-indigo-500">
-              Celebrity Twin Finder
-            </h1>
-          </div>
-          <p className="text-lg text-gray-400 mb-2">
-            Upload 1 photo for the most accurate results.
-          </p>
-          <p className="text-base text-purple-300/80">
-            Our AI performs a deep geometric analysis, mapping thousands of
-            unique facial landmarks for a hyper-accurate match.
-          </p>
-        </header>
-
-        <main className="bg-gray-800/50 backdrop-blur-sm rounded-2xl shadow-2xl shadow-purple-500/10 p-6 sm:p-8 transition-all duration-300">
-          {!isLoading && !isScanning && (
-            <ImageUploader
-              onImageUpload={handleImageUpload}
-              onRemoveImage={handleRemoveImage}
-              imageUrl={imageUrl}
-            />
-          )}
-
-          {isScanning && imageUrl && <ScanAnimation image={imageUrl} />}
-          {isLoading && <Loader />}
-
-          {error && (
-            <div className="my-4">
-              <ErrorMessage message={error} />
+    <div className="app-shell text-gray-100">
+      <div className="aurora" />
+      <div className="page-container px-4 sm:px-6 lg:px-10 py-10 flex items-start justify-center">
+        <div className="w-full max-w-6xl space-y-10">
+          <header className="text-center space-y-4">
+            <div className="flex items-center justify-center gap-3">
+              <span className="pill">
+                <span className="pill-dot" />
+                Instant AI match
+              </span>
+              <span className="pill">
+                <StarsIcon className="w-4 h-4" />
+                3 top twins
+              </span>
             </div>
-          )}
+            <div className="flex items-center justify-center gap-3">
+              <StarsIcon className="w-12 h-12 text-purple-300 drop-shadow-lg" />
+              <div>
+                <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-purple-400 to-cyan-300">
+                  Celebrity Twin Finder
+                </h1>
+                <p className="text-base sm:text-lg text-gray-300 mt-2 max-w-2xl mx-auto">
+                  Upload one photo and we’ll map thousands of facial landmarks to reveal your closest celebrity look-alikes.
+                </p>
+              </div>
+            </div>
+          </header>
 
-          <div className="mt-8 flex justify-center">
-            {imageUrl && !isLoading && !isScanning && (
-              <button
-                onClick={analyzeImage}
-                className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-3 bg-purple-600 text-white font-semibold rounded-lg shadow-lg hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 focus:ring-offset-gray-900 transition-all transform hover:scale-105"
-              >
-                <StarsIcon className="w-6 h-6" />
-                Find My Celebrity Twin
-              </button>
+          <main className="glass-card p-6 sm:p-8">
+            {!isLoading && !isScanning ? (
+              <div className="w-full max-w-3xl mx-auto">
+                <div className="space-y-5">
+                  <ImageUploader
+                    onImageUpload={handleImageUpload}
+                    onRemoveImage={handleRemoveImage}
+                    imageUrl={imageUrl}
+                  />
+
+                  {error && (
+                    <div className="my-2">
+                      <ErrorMessage message={error} />
+                    </div>
+                  )}
+
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    {imageUrl && (
+                      <button
+                        onClick={analyzeImage}
+                        className="btn-primary w-full sm:w-auto flex items-center justify-center gap-3 px-6 py-3 text-base"
+                      >
+                        <StarsIcon className="w-6 h-6" />
+                        Find My Celebrity Twin
+                      </button>
+                    )}
+
+                    {error && (
+                      <button
+                        onClick={resetState}
+                        className="btn-secondary w-full sm:w-auto flex items-center justify-center gap-3 px-6 py-3 text-base"
+                      >
+                        <CameraIcon className="w-6 h-6 text-gray-200" />
+                        Try Another Photo
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                <div className="soft-card p-5 space-y-3">
+                  <h3 className="text-lg font-semibold text-white">What to expect</h3>
+                  <p className="text-sm text-gray-300 leading-relaxed">
+                    Drag in a single, front-facing photo. We’ll analyze symmetry, bone structure, and micro-expressions to surface your top matches.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <div className="min-h-[420px] flex items-center justify-center">
+                {isScanning && imageUrl && (
+                  <div className="w-full max-w-3xl space-y-6">
+                    <div className="text-center space-y-2">
+                      <h2 className="text-2xl font-bold text-white">Finalizing your top matches…</h2>
+                      <p className="text-gray-300">Sit tight while we analyze every contour.</p>
+                    </div>
+                    <div className="soft-card p-6">
+                      <ScanAnimation image={imageUrl} />
+                    </div>
+                  </div>
+                )}
+                {isLoading && <Loader />}
+              </div>
             )}
+          </main>
 
-            {error && !isScanning && !isLoading && (
-              <button
-                onClick={resetState}
-                className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-3 bg-gray-600 text-white font-semibold rounded-lg shadow-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-gray-900 transition-all"
+          <footer className="text-center text-sm text-gray-400 space-y-3">
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <a href="/how-it-works" className="underline underline-offset-4 hover:text-white">
+                How it Works
+              </a>
+              <a href="/faq" className="underline underline-offset-4 hover:text-white">
+                FAQ
+              </a>
+              <a href="/best-celebrity-look-alike-tools" className="underline underline-offset-4 hover:text-white">
+                Top Tools
+              </a>
+              <a href="/privacy" className="underline underline-offset-4 hover:text-white">
+                Privacy Policy
+              </a>
+              <a href="/terms" className="underline underline-offset-4 hover:text-white">
+                Terms
+              </a>
+            </div>
+            <p className="text-xs text-gray-500">Results are for entertainment purposes only.</p>
+            <div className="mt-1">
+              <a
+                href="#/admin"
+                onClick={handleAdminLinkClick}
+                className="text-xs text-gray-500 hover:text-white transition-colors"
               >
-                <CameraIcon className="w-6 h-6" />
-                Try Another Photo
-              </button>
-            )}
-          </div>
-        </main>
-
-        <footer className="text-center mt-8 text-gray-500 text-sm">
-          <div className="text-xs text-gray-400 mb-4">
-            <a href="/how-it-works" className="mr-4 underline">
-              How it Works
-            </a>
-            <a href="/faq" className="mr-4 underline">
-              FAQ
-            </a>
-            <a href="/best-celebrity-look-alike-tools" className="mr-4 underline">
-              Top Tools
-            </a>
-            <a href="/privacy" className="mr-4 underline">
-              Privacy Policy
-            </a>
-            <a href="/terms" className="mr-4 underline">
-              Terms
-            </a>
-          </div>
-          <p>Results are for entertainment purposes only.</p>
-          <div className="mt-2">
-            <a
-              href="#/admin"
-              onClick={handleAdminLinkClick}
-              className="text-xs text-gray-700 hover:text-gray-500 transition-colors"
-            >
-              Admin
-            </a>
-          </div>
-        </footer>
+                Admin
+              </a>
+            </div>
+          </footer>
+        </div>
       </div>
     </div>
   );
